@@ -7,60 +7,69 @@
 <style>
   :root{color-scheme:light;--ink:#17283a;--muted:#526479;--blue:#174e87;--line:#ced8e3;--tint:#edf4fb;--paper:#fff}
   *{box-sizing:border-box}
-  body{margin:0;background:#f2f5f8;color:var(--ink);font:16px/1.55 "Malgun Gothic","맑은 고딕",system-ui,sans-serif}
-  main{max-width:1120px;margin:auto;padding:36px 24px 56px}
+  body{margin:0;background:#f2f5f8;color:var(--ink);font:16px/1.4 "Malgun Gothic","맑은 고딕",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+  main{max-width:1260px;margin:auto;padding:10px 16px 16px}
   h1,h2,p{margin:0}
-  h1{font-size:clamp(1.55rem,4vw,2.25rem);line-height:1.25;letter-spacing:-.055em}
+  h1{font-size:clamp(1.4rem,3vw,1.95rem);line-height:1.2;letter-spacing:-.045em}
   h2{font-size:1.15rem;letter-spacing:-.035em}
-  .project{color:var(--muted);margin-top:9px}
-  .card{background:var(--paper);border:1px solid var(--line);border-radius:12px;margin-top:18px;padding:20px}
+  .project{color:var(--muted);margin-top:4px;font-size:.875rem}
+  .workspace{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);align-items:start;gap:10px;margin-top:8px}
+  .side{display:grid;gap:10px;min-width:0}
+  .card{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:9px}
   .bar,.toolbar,.judges,.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
   .bar,.toolbar{justify-content:space-between}
-  .toolbar{margin-bottom:14px}
+  .toolbar{margin-bottom:7px}
   .actions{justify-content:flex-end}
   button,input{font:inherit;color:inherit}
-  button{background:#fff;border:1px solid #aabace;border-radius:6px;padding:6px 11px;cursor:pointer;font-size:.875rem}
+  button{background:#fff;border:1px solid #aabace;border-radius:6px;padding:4px 9px;cursor:pointer;font-size:.875rem}
   button:hover:not(:disabled){background:var(--tint)}
   button:disabled{opacity:.55;cursor:default}
   .judges button[aria-pressed=true],.primary{background:var(--blue);border-color:var(--blue);color:#fff}
   .judges button[aria-pressed=true]:hover,.primary:hover:not(:disabled){background:#113d6b}
   button:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
   .hint,.status{color:var(--muted);font-size:.875rem}
-  .hint{margin:7px 0 10px}
-  .status{min-height:1.45em;margin-top:10px}
-  .table-wrap{overflow-x:auto}
+  .hint{margin:6px 0 7px}
+  .status{margin-top:5px}
+  .status:empty{display:none}
   table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
-  th,td{border:1px solid var(--line);padding:5px 9px;text-align:center}
+  th,td{border:1px solid var(--line);padding:3px 5px;text-align:center}
   thead th{background:#e7eef6;font-weight:700}
-  .grades{min-width:550px;table-layout:fixed}
-  .grades col.group-col{width:17%}
-  .grades col.item-col{width:25%}
+  .grades{table-layout:fixed}
+  .grades col.group-col{width:18%}
+  .grades col.item-col{width:31%}
   .grades col.weight-col{width:8%}
   .group{background:#f3f6fa;font-weight:700}
   .group small{display:block;color:var(--muted);font-size:.8rem;font-weight:500}
   .item{text-align:left;font-weight:500;overflow-wrap:anywhere}
   .weight{background:#fafbfd;font-weight:600}
-  .entry{padding:4px 6px}
+  .entry{padding:1px 4px}
   .entry:focus-within{background:#eef6ff}
-  .field,.choices{display:flex;gap:5px;align-items:center;justify-content:center}
-  .choice{position:relative;display:grid;place-items:center;width:clamp(29px,5vw,43px);height:32px}
+  .field,.choices{display:flex;gap:4px;align-items:center;justify-content:center}
+  .choices{flex:0 1 188px;min-width:0}
+  .choice{position:relative;display:grid;place-items:center;flex:1;min-width:0;height:23px}
   .choice input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
   .choice span{display:grid;place-items:center;width:100%;height:100%;border:1px solid #aabace;border-radius:5px;background:#fff;font-weight:700}
   .choice:hover span{background:var(--tint)}
   .choice input:checked + span{color:#fff;background:var(--blue);border-color:var(--blue)}
   .choice input:focus-visible + span{outline:2px solid var(--blue);outline-offset:2px}
-  .points{font-size:.89rem;color:#153e69;min-width:4.5ch;font-weight:700}
+  .points{font-size:.89rem;color:#153e69;min-width:4.5ch;font-weight:700;white-space:nowrap}
   tfoot th,tfoot td{background:#e7f0fa;color:#153e69;font-weight:700}
   .total{font-size:1rem}
-  .count{display:block;color:var(--muted);font-size:.76rem;font-weight:500}
+  .count{display:inline-block;margin-left:6px;color:var(--muted);font-size:.76rem;font-weight:500}
   summary{cursor:pointer;width:fit-content;font-weight:700}
   details[open] summary{margin-bottom:10px}
-  .reference{min-width:600px}
-  .aggregate{min-width:260px}
-  .aggregate thead th:first-child{width:33%}
+  .reference{table-layout:fixed;font-size:.78rem}
+  .reference th,.reference td{padding:3px 2px}
+  .reference th:nth-child(1){width:18%}
+  .reference th:nth-child(2){width:23%}
+  .aggregate thead th:first-child{width:28%}
+  .aggregate [data-excluded]{background:#fff4e7;color:#744310}
+  .aggregate .final-average>*{background:#dbeaf9;font-size:1rem}
   .error{color:#9e2323}
-  @media(max-width:620px){main{padding:23px 12px 38px}.card{padding:13px}.bar,.toolbar{align-items:flex-start}}
-  @media print{main{max-width:none;padding:0}.card{border:0;padding:0;break-inside:avoid}.actions,.hint,.status{display:none}.table-wrap{overflow:visible}.choice input:checked + span{color:#000;background:#fff;border:2px solid #000}}
+  @media(min-width:781px) and (max-height:720px){main{padding-bottom:6px}.grades th,.grades td{padding-block:2px}.grades td.entry{padding-block:1px}.choice{height:22px}.workspace .hint{margin-block:4px}}
+  @media(max-width:780px){.workspace{grid-template-columns:1fr}}
+  @media(max-width:480px){main{padding:10px 6px 20px}.card{padding:7px}.grades th,.grades td{padding-inline:2px}.grades col.item-col{width:24%}.grades col.weight-col{width:9%}.field{flex-wrap:wrap;gap:1px}.choices{flex:1 0 100%;gap:2px}.points{min-width:0;font-size:.76rem}.group small{font-size:.72rem}}
+  @media print{main{max-width:none;padding:0}.workspace{display:block}.card{border:0;padding:0;margin-top:12px;break-inside:avoid}.actions,.hint,.status{display:none}.choice input:checked + span{color:#000;background:#fff;border:2px solid #000}}
 </style>
 </head>
 <body>
@@ -73,6 +82,7 @@
     <button type="button" id="download">집계표 CSV 저장</button>
   </header>
 
+  <div class="workspace">
   <section class="card" aria-labelledby="entry-title">
     <div class="toolbar">
       <h2 id="entry-title">위원별 평가표</h2>
@@ -82,7 +92,7 @@
       </div>
     </div>
     <nav class="judges" id="judge-list" aria-label="평가위원 선택"></nav>
-    <p class="hint">등급을 클릭하면 점수가 바로 계산됩니다. 등급을 지우려면 선택한 등급을 다시 클릭하세요.</p>
+    <p class="hint">등급을 클릭해 선택하거나 해제하세요.</p>
     <div class="table-wrap">
       <table class="grades">
         <colgroup><col class="group-col"><col class="item-col"><col class="weight-col"><col></colgroup>
@@ -96,16 +106,18 @@
     <p id="status" class="status" role="status"></p>
   </section>
 
+  <aside class="side">
   <section class="card" aria-labelledby="summary-title">
     <h2 id="summary-title">A업체 집계</h2>
-    <p class="hint">12개 항목을 모두 선택하면 위원별 합계가 표시됩니다. 참고 평균은 모든 위원의 선택이 끝나면 표시됩니다.</p>
+    <p class="hint">최고점과 최하점을 각 1건씩 제외합니다. 동일한 최고점 또는 최하점이 여러 건이어도 각각 1건만 제외합니다.</p>
     <div class="table-wrap">
       <table class="aggregate">
-        <thead><tr><th scope="col">평가위원</th><th scope="col">A업체</th></tr></thead>
+        <thead><tr><th scope="col">평가위원</th><th scope="col">위원별 점수</th><th scope="col">집계 반영</th></tr></thead>
         <tbody id="summary"></tbody>
         <tfoot id="averages"></tfoot>
       </table>
     </div>
+    <p class="status" id="summary-status" aria-live="polite"></p>
   </section>
 
   <details class="card">
@@ -118,6 +130,8 @@
       </table>
     </div>
   </details>
+  </aside>
+  </div>
 </main>
 <script>
 'use strict';
@@ -173,7 +187,7 @@ function save() {
 }
 
 function savedMessage() {
-  message(storageAvailable ? '이 브라우저에 자동 저장됩니다.' : '브라우저 자동 저장을 사용할 수 없습니다. 집계표를 CSV로 저장할 수 있습니다.', !storageAvailable);
+  message(storageAvailable ? '' : '브라우저 자동 저장을 사용할 수 없습니다. 집계표를 CSV로 저장할 수 있습니다.', !storageAvailable);
 }
 
 function totals(sheet) {
@@ -191,25 +205,44 @@ function totals(sheet) {
   });
 }
 
-function average(results, col) {
-  if (!results.every(row => row[col].complete)) return '';
-  const sum = results.reduce((amount, row) => amount + row[col].sum, 0);
-  return (Math.round(sum * 10 / results.length) / 100).toFixed(2);
+function aggregate(results) {
+  if (results.length < 3 || !results.every(row => row[0].complete)) return null;
+  const ordered = results.map(([{sum}], index) => ({sum, index}))
+    .sort((a, b) => b.sum - a.sum || a.index - b.index);
+  const highest = ordered[0].index;
+  const lowest = ordered[ordered.length - 1].index;
+  const included = ordered.slice(1, -1);
+  const sum = included.reduce((amount, result) => amount + result.sum, 0);
+  const average = (Math.round(sum * 10 / included.length) / 100).toFixed(2);
+  return {highest, lowest, sum, average, count:included.length};
+}
+
+function reflection(tally, index) {
+  if (!tally) return '집계 대기';
+  if (index === tally.highest) return '최고점 제외';
+  if (index === tally.lowest) return '최하점 제외';
+  return '반영';
 }
 
 function renderTotals() {
   const results = state.judges.map(totals);
+  const tally = aggregate(results);
   results[state.active].forEach(({count, sum, complete}, col) => {
     el('total-' + col).textContent = count ? points(sum) + '점' : '—';
     el('count-' + col).textContent = complete ? '입력 완료' : count + ' / ' + items.length + ' 입력';
   });
-  el('summary').innerHTML = results.map((result, index) => '<tr><th scope="row">위원 ' + (index + 1) +
-    '</th>' + result.map(({count, sum, complete}) => '<td>' + (complete ? points(sum) + '점' :
-    (count ? '입력 중 <span class="count">' + count + ' / ' + items.length + '</span>' : '미입력')) + '</td>').join('') + '</tr>').join('');
-  el('averages').innerHTML = '<tr><th scope="row">참고 평균</th>' + companies.map((_, col) => {
-    const value = average(results, col);
-    return '<td>' + (value ? value + '점' : '—') + '</td>';
-  }).join('') + '</tr>';
+  el('summary').innerHTML = results.map(([{count, sum, complete}], index) => {
+    const excluded = tally && (index === tally.highest || index === tally.lowest);
+    const progress = count ? '입력 중 (' + count + '/' + items.length + ')' : '미입력';
+    return '<tr' + (excluded ? ' data-excluded' : '') + '><th scope="row">위원 ' + (index + 1) +
+      '</th><td>' + (complete ? points(sum) + '점' : progress) + '</td><td>' + reflection(tally, index) + '</td></tr>';
+  }).join('');
+  el('averages').innerHTML = '<tr><th scope="row" colspan="2">합계</th><td>' +
+    (tally ? points(tally.sum) + '점' : '—') + '</td></tr>' +
+    '<tr class="final-average"><th scope="row" colspan="2">평균 (70점 만점)</th><td>' +
+    (tally ? tally.average + '점' : '—') + '</td></tr>';
+  el('summary-status').textContent = tally ? '반영 위원 ' + tally.count + '명 / 전체 ' + results.length + '명' :
+    (results.length < 3 ? '위원이 3명 이상이어야 집계할 수 있습니다.' : '모든 위원의 12개 항목을 선택하면 집계됩니다.');
 }
 
 function renderTable() {
@@ -263,17 +296,21 @@ function commit(row, grade) {
 }
 
 function exportCsv() {
-  const rows = [['평가위원','업체','평가항목','배점','등급','환산점수','합계','입력상태']];
+  const rows = [['평가위원','업체','평가항목','배점','등급','환산점수','결과 점수','입력상태','집계 반영']];
   const results = state.judges.map(totals);
+  const tally = aggregate(results);
   state.judges.forEach((sheet, judge) => companies.forEach((company, col) => {
     items.forEach(([name, weight], row) => {
       const grade = sheet[row][col];
-      rows.push(['위원 ' + (judge + 1), company, name, weight, grade, grade ? points(score(weight, grade)) : '', '', '']);
+      rows.push(['위원 ' + (judge + 1), company, name, weight, grade, grade ? points(score(weight, grade)) : '', '', '', '']);
     });
     const result = results[judge][col];
-    rows.push(['위원 ' + (judge + 1), company, '계', 70, '', '', result.complete ? points(result.sum) : '', result.count + '/' + items.length]);
+    rows.push(['위원 ' + (judge + 1), company, '계', 70, '', '', result.complete ? points(result.sum) : '',
+      result.count + '/' + items.length, reflection(tally, judge)]);
   }));
-  companies.forEach((company, col) => rows.push(['참고 평균', company, '전체 위원 단순평균', 70, '', '', average(results, col), '']));
+  const tallyStatus = tally ? '반영 위원 ' + tally.count + '명' : '집계 대기';
+  rows.push(['집계', companies[0], '최고·최하점 제외 후 합계', '', '', '', tally ? points(tally.sum) : '', '', tallyStatus]);
+  rows.push(['집계', companies[0], '최고·최하점 제외 후 평균', 70, '', '', tally ? tally.average : '', '', tallyStatus]);
   const csv = rows.map(row => row.map(value => '"' + String(value).replaceAll('"', '""') + '"').join(',')).join('\r\n');
   const url = URL.createObjectURL(new Blob(['\uFEFF', csv], {type:'text/csv;charset=utf-8'}));
   const link = Object.assign(document.createElement('a'), {href:url, download:'proposal-score-results.csv'});
